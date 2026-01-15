@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia de Amor</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #fff0f5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5a2a3c;
+}
+
+/* ===== FONDO IMAGEN DESBLOQUEADO (EDITABLE) ===== */
+body.unlocked {
+    background-image: url('fondo01.jpg'); /* ← CAMBIA AQUÍ TU IMAGEN */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ---------- CANDADO ---------- */
+.lock-screen {
+    background: rgba(255,255,255,0.95);
+    padding: 24px;
+    border-radius: 24px;
+    text-align: center;
+    width: 92%;
+    max-width: 360px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.lock {
+    font-size: 70px;
+    animation: pulse 2s infinite;
+}
+
+.lock-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.lock-subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+input {
+    width: 85%;
+    padding: 12px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-top: 12px;
+}
+
+button {
+    margin-top: 16px;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff5f9e, #ff2e63);
+    color: white;
+    cursor: pointer;
+}
+
+.error {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #c2185b;
+}
+
+/* ---------- CONTENIDO ---------- */
+.content {
+    display: none;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 24px;
+    width: 95%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+/* ---------- TITULO ---------- */
+.romantic-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #c2185b;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeIn 1.2s forwards;
+}
+
+/* ---------- CARTA ---------- */
+.letter {
+    margin: 10px auto;
+    max-width: 260px;
+    background: #fff5f8;
+    border-radius: 18px;
+    padding: 12px;
+    color: #7a2f4a;
+    font-size: 15px;
+    line-height: 1.35;
+    white-space: pre-line;
+    min-height: 150px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    text-align: center;
+}
+
+/* ---------- IMAGEN ---------- */
+.main-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin: 10px 0;
+}
+
+/* ---------- GALERIA ---------- */
+.gallery {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.gallery img {
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* ---------- PROMESA ---------- */
+.promise {
+    display: none;
+    margin: 14px auto;
+    padding: 12px 14px;
+    background: #ffe8f0;
+    border-radius: 16px;
+    color: #7a2f4a;
+    font-size: 14.5px;
+    line-height: 1.45;
+    max-width: 260px;
+    animation: fadeIn 1.2s ease;
+}
+
+/* ---------- FINAL ---------- */
+.final {
+    display: none;
+    margin-top: 16px;
+    font-size: 16px;
+    color: #c2185b;
+    animation: fadeIn 1.2s ease;
+}
+
+.final button {
+    margin-top: 10px;
+}
+
+/* ---------- CORAZONES ---------- */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CANDADO -->
+<div class="lock-screen" id="lockScreen">
+    <div class="lock">🔒💖</div>
+    <div class="lock-title">Bienvenido a nuestro rincón de amor</div>
+    <div class="lock-subtitle">Solo tú y yo sabemos lo que aquí guardamos 💌</div>
+
+    <div id="countdown" style="font-weight:600; margin:10px 0;"></div>
+
+    <input type="password" id="password" placeholder="****"><br>
+    <button onclick="unlock()">Desbloquear</button>
+    <div class="error" id="error"></div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="content" id="content">
+
+<div class="romantic-title" id="romanticTitle">Amor mío, cada momento contigo es un tesoro 💖</div>
+
+<audio autoplay loop controls>
+    <source src="boza.mp3" type="audio/mpeg">
+</audio>
+
+<div class="letter" id="letter"></div>
+
+<img src="imagen 03.jpg" id="mainImage" class="main-image">
+
+<div class="gallery">
+    <img src="imagen 03.jpg" onclick="mainImage.src=this.src">
+    <img src="imagen 02.jpeg" onclick="mainImage.src=this.src">
+    <img src="imagen 04.jpg" onclick="mainImage.src=this.src">
+</div>
+
+<button onclick="mostrarPromesa()">💍 Leer mi promesa</button>
+
+<div class="promise" id="promise">
+Prometo cuidarte incluso cuando no sepa cómo hacerlo perfecto.  
+Prometo escucharte, respetarte y elegirte cada día.  
+Prometo seguir construyendo este amor contigo,  
+mes a mes, paso a paso y con el corazón abierto.
+</div>
+
+<div class="final" id="final">
+<p>¿Seguimos escribiendo esta historia juntos? 💖</p>
+<button onclick="finalFeliz()">Sí, siempre</button>
+<button onclick="alert('💔 Aun así, gracias por llegar hasta aquí')">No, nunca</button>
+</div>
+
+</div>
+
+<script>
+let intentos = 3;
+const pistas = [
+    "Pista 💡: el día que comenzó todo",
+    "Pista 💡: nuestro número especial",
+    "Última pista 💖: siempre será 17"
+];
+
+const cartaTexto = `Amor mío,
+Dos meses bastaron para convertirte en mi lugar favorito.
+En ti encontré calma, sonrisas sinceras y un amor real.
+Gracias por estar, por sentir y por quedarte.
+Felices dos meses. ❤️`;
+
+// ---------- CUENTA REGRESIVA ----------
+const countdownEl = document.getElementById("countdown");
+let now = new Date();
+let year = now.getMonth() > 0 && now.getDate() > 17 ? now.getFullYear() + 1 : now.getFullYear();
+const targetDate = new Date(`January 17, ${year} 00:00:00`);
+
+const countdownInterval = setInterval(() => {
+    const now = new Date();
+    let diff = targetDate - now;
+
+    if(diff <= 0){
+        countdownEl.textContent = "💖 ¡Nuestro momento! 💖";
+        clearInterval(countdownInterval);
+        document.getElementById("password").disabled = false;
+    } else {
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((diff % (1000*60)) / 1000);
+        countdownEl.textContent = `Faltan ${days}d ${hours}h ${minutes}m ${seconds}s para nuestro momento ❤️`;
+        document.getElementById("password").disabled = true;
+    }
+}, 1000);
+
+function unlock() {
+    if (password.disabled) return;
+
+    if (password.value === "1117") {
+        document.body.classList.add("unlocked"); /* ← activa fondo imagen */
+        lockScreen.style.display = "none";
+        content.style.display = "block";
+        document.getElementById("romanticTitle").style.opacity = 1;
+        escribirCarta();
+        setInterval(crearCorazon, 900);
+    } else {
+        intentos--;
+        if (intentos > 0) {
+            error.textContent = pistas[3 - intentos - 1] + ` (${intentos} intentos)`;
+        } else {
+            error.textContent = "💔 Se acabaron los intentos";
+            document.querySelector("button").disabled = true;
+        }
+    }
+}
+
+function escribirCarta() {
+    const el = document.getElementById("letter");
+    el.style.opacity = 1;
+    let i = 0;
+    const intervalo = setInterval(() => {
+        el.textContent += cartaTexto.charAt(i);
+        i++;
+        if (i >= cartaTexto.length) clearInterval(intervalo);
+    }, 45);
+}
+
+function mostrarPromesa() {
+    document.getElementById("promise").style.display = "block";
+    document.getElementById("final").style.display = "block";
+}
+
+function finalFeliz() {
+    alert("Gracias por elegir este amor ❤️");
+}
+
+function crearCorazon() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
